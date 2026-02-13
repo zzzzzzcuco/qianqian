@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>档案馆 · 小狗钱钱</title>
+  <link rel="stylesheet" href="archives.css" />
+</head>
+<body>
+  <div class="archives-app">
+    <header class="archives-header">
+      <a href="index.html" class="archives-back">← 返回首页</a>
+      <h1 class="archives-title">档案馆</h1>
+      <p class="archives-subtitle">5k+ 支出记录</p>
+    </header>
+
+    <section class="archives-summary">
+      <p class="archives-summary-line" id="summaryLine">今年已成功捕捉到 0 笔「大鱼」，共计支出 ¥0.00</p>
+      <div class="archives-ring-wrap" id="ringWrap">
+        <svg class="archives-ring" viewBox="0 0 100 100" id="ringChart">
+          <circle class="ring-bg" cx="50" cy="50" r="42" fill="none" stroke="var(--morandi-beige)" stroke-width="12" />
+          <circle class="ring-seg ring-worth" id="ringWorth" cx="50" cy="50" r="42" fill="none" stroke="var(--morandi-sage)" stroke-width="12" stroke-dasharray="0 264" stroke-dashoffset="0" transform="rotate(-90 50 50)" />
+          <circle class="ring-seg ring-necessary" id="ringNecessary" cx="50" cy="50" r="42" fill="none" stroke="var(--morandi-terracotta)" stroke-width="12" stroke-dasharray="0 264" stroke-dashoffset="0" transform="rotate(-90 50 50)" />
+          <circle class="ring-seg ring-impulse" id="ringImpulse" cx="50" cy="50" r="42" fill="none" stroke="var(--morandi-muted-blue)" stroke-width="12" stroke-dasharray="0 264" stroke-dashoffset="0" transform="rotate(-90 50 50)" />
+        </svg>
+        <div class="archives-legend" id="ringLegend">
+          <span class="legend-dot worth"></span> 值得的投资
+          <span class="legend-dot necessary"></span> 不得不出的血
+          <span class="legend-dot impulse"></span> 一时的头脑风暴
+        </div>
+      </div>
+    </section>
+
+    <main class="archives-gallery" id="gallery"></main>
+  </div>
+
+  <script src="archives.js"></script>
+</body>
+</html>

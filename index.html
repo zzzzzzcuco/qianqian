@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小狗钱钱 · 资产管理</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>小狗钱钱 · 资产管理</h1>
+      <p class="subtitle">清晰看见每一笔钱</p>
+      <a href="archives.html" class="header-archives-link">档案馆</a>
+    </header>
+
+    <nav class="tab-bar" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-panel="panel-asset">资产</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-panel="panel-diary">成功日记</button>
+    </nav>
+
+    <div class="tab-panel active" id="panel-asset" role="tabpanel">
+    <section class="summary">
+      <div class="perspective-row">
+        <label class="toggle-wrap perspective-toggle">
+          <span class="toggle-label">包含固定资产 (如公积金)</span>
+          <input type="checkbox" id="includeFixed" />
+          <span class="toggle"></span>
+        </label>
+      </div>
+      <div class="summary-cards">
+        <div class="summary-card total-assets">
+          <span class="label">总资产</span>
+          <span class="value" id="totalAssets">0.00</span>
+        </div>
+        <div class="summary-card available-net">
+          <span class="label">可用净值</span>
+          <span class="value" id="availableNet">0.00</span>
+        </div>
+      </div>
+      <p class="emotional-copy" id="emotionalCopy" aria-hidden="true" hidden>当前可动用净值：反映了你真实的购买力与应急能力。</p>
+    </section>
+
+    <section class="audit-trigger" id="auditTrigger">
+      <div class="audit-trigger-inner">
+        <p class="audit-trigger-text" id="auditTriggerText">汪！15号审计日将至，准备好面对真实了吗？</p>
+        <button type="button" class="audit-trigger-btn" id="startAuditBtn">开始本月审计</button>
+      </div>
+    </section>
+
+    <main class="accordion-wrap">
+      <div class="accordion" data-category="liquidAssets">
+        <button type="button" class="accordion-header" aria-expanded="true" aria-controls="panel-liquid">
+          <span class="category-name">流动资金</span>
+          <span class="category-sum" id="sum-liquid">0.00</span>
+        </button>
+        <div id="panel-liquid" class="accordion-panel" role="region">
+          <ul class="item-list" data-category="liquidAssets"></ul>
+          <button type="button" class="add-item">+ 新增细项</button>
+        </div>
+      </div>
+
+      <div class="accordion accordion-fixed" data-category="fixedAssets" id="fixedAssetsAccordion">
+        <button type="button" class="accordion-header" aria-expanded="false" aria-controls="panel-fixed">
+          <span class="category-name">
+            <span class="locked-icon" aria-hidden="true" title="已锁定 / 非流动">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/></svg>
+            </span>
+            固定资产
+          </span>
+          <span class="category-sum" id="sum-fixed">0.00</span>
+        </button>
+        <div id="panel-fixed" class="accordion-panel" role="region" hidden>
+          <ul class="item-list" data-category="fixedAssets"></ul>
+          <button type="button" class="add-item">+ 新增细项</button>
+        </div>
+      </div>
+
+      <div class="accordion" data-category="investmentAssets">
+        <button type="button" class="accordion-header" aria-expanded="false" aria-controls="panel-investment">
+          <span class="category-name">投资理财</span>
+          <span class="category-sum" id="sum-investment">0.00</span>
+        </button>
+        <div id="panel-investment" class="accordion-panel" role="region" hidden>
+          <ul class="item-list" data-category="investmentAssets"></ul>
+          <button type="button" class="add-item">+ 新增细项</button>
+        </div>
+      </div>
+
+      <div class="accordion" data-category="receivables">
+        <button type="button" class="accordion-header" aria-expanded="false" aria-controls="panel-receivables">
+          <span class="category-name">应收款</span>
+          <span class="category-sum" id="sum-receivables">0.00</span>
+        </button>
+        <div id="panel-receivables" class="accordion-panel" role="region" hidden>
+          <ul class="item-list" data-category="receivables"></ul>
+          <button type="button" class="add-item">+ 新增细项</button>
+        </div>
+      </div>
+
+      <div class="accordion" data-category="liabilities">
+        <button type="button" class="accordion-header" aria-expanded="false" aria-controls="panel-liabilities">
+          <span class="category-name">负债</span>
+          <span class="category-sum" id="sum-liabilities">0.00</span>
+        </button>
+        <div id="panel-liabilities" class="accordion-panel" role="region" hidden>
+          <ul class="item-list" data-category="liabilities"></ul>
+          <button type="button" class="add-item">+ 新增细项</button>
+        </div>
+      </div>
+    </main>
+
+    <section class="reserve-section">
+      <h2 class="reserve-title">预留池</h2>
+      <p class="reserve-total">累计预留：<strong id="reservePoolTotal">0.00</strong></p>
+      <div class="reserve-list" id="reserveList"></div>
+      <button type="button" class="add-reserve">+ 新增预留项</button>
+    </section>
+    </div>
+
+    <div class="tab-panel" id="panel-diary" role="tabpanel" hidden>
+      <div class="diary-paper">
+        <div class="diary-input-row">
+          <input type="text" id="diaryInput" class="diary-input" placeholder="今天有什么事情要庆祝" maxlength="200" />
+          <div class="diary-dots" id="diaryDots" aria-label="今日已记 0/5 条">
+            <span class="dot" data-n="1"></span><span class="dot" data-n="2"></span><span class="dot" data-n="3"></span><span class="dot" data-n="4"></span><span class="dot" data-n="5"></span>
+          </div>
+          <label class="diary-image-btn" title="上传一张图片">
+            <input type="file" id="diaryImageInput" accept="image/*" hidden />
+            <span class="diary-image-icon" aria-hidden="true"></span>
+          </label>
+        </div>
+        <button type="button" class="diary-submit" id="diarySubmit">记一笔</button>
+        <div class="diary-timeline" id="diaryTimeline"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="diaryCelebration" class="diary-celebration" aria-hidden="true" hidden>
+    <div class="diary-celebration-inner">
+      <span class="diary-dog-icon" aria-hidden="true"></span>
+      <p>小狗钱钱为你点赞！</p>
+    </div>
+    <div class="diary-confetti" id="diaryConfetti"></div>
+  </div>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <h3 id="modalTitle">新增细项</h3>
+      <form id="itemForm">
+        <label>
+          <span>名称</span>
+          <input type="text" id="itemName" required placeholder="如：招行工资卡" />
+        </label>
+        <label>
+          <span>金额</span>
+          <input type="number" id="itemAmount" step="0.01" min="0" required placeholder="0.00" />
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn-cancel">取消</button>
+          <button type="submit" class="btn-submit">确定</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="reserveModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <h3 id="reserveModalTitle">新增预留项</h3>
+      <form id="reserveForm">
+        <label>
+          <span>名称</span>
+          <input type="text" id="reserveName" required placeholder="如：房租" />
+        </label>
+        <label>
+          <span>总金额</span>
+          <input type="number" id="reserveAmount" step="0.01" min="0" required placeholder="0.00" />
+        </label>
+        <label>
+          <span>预留周期（月）</span>
+          <input type="number" id="reservePeriod" min="1" required placeholder="1" />
+        </label>
+        <label>
+          <span>下次支付日期</span>
+          <input type="date" id="reserveNextDate" required />
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn-cancel-reserve">取消</button>
+          <button type="submit" class="btn-submit">确定</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="auditModal" class="modal modal-blur" aria-hidden="true">
+    <div class="audit-modal-content">
+      <div class="audit-step" id="auditStep1">
+        <h3 class="audit-modal-title">本月审计</h3>
+        <div class="audit-input-row" id="auditLastMonthRow">
+          <label><span>上月起始金额（无快照时填写）</span><input type="number" id="auditLastMonthStart" step="0.01" placeholder="0.00" /></label>
+        </div>
+        <div class="audit-input-row">
+          <label><span>本月已知流入（如工资）</span><input type="number" id="auditMonthInflow" step="0.01" min="0" placeholder="0.00" /></label>
+        </div>
+        <div class="audit-result-bar">
+          <div class="audit-result-label"><span>本月实耗</span><strong id="auditActualSpending">0.00</strong></div>
+          <div class="audit-progress-wrap"><div class="audit-progress-fill" id="auditProgressFill"></div><span class="audit-progress-limit" id="auditProgressLimit">红线 10,000</span></div>
+        </div>
+        <p class="audit-step-hint" id="auditStep1Hint"></p>
+        <div class="form-actions">
+          <button type="button" class="btn-cancel-audit">取消</button>
+          <button type="button" class="btn-audit-next" id="auditBtnNext">确认并继续</button>
+        </div>
+      </div>
+      <div class="audit-step audit-step-2" id="auditStep2Over" hidden>
+        <h3 class="audit-modal-title"><span class="icon-alert" aria-hidden="true"></span>红线预警</h3>
+        <p class="audit-copy audit-copy-over">本月支出已越过红线。没关系，看见是改变的第一步。为下面的大额项补全档案，再写一句心里话吧。</p>
+        <div class="audit-big-items" id="auditBigItemsList"></div>
+        <label class="audit-textarea-label"><span>申辩树洞</span><textarea id="auditDefense" class="audit-textarea audit-textarea-blur" rows="4" placeholder="超支了也没关系，写下你的想法…"></textarea></label>
+        <div class="form-actions"><button type="button" class="btn-submit-audit" id="btnSubmitAuditOver">提交归档</button></div>
+      </div>
+      <div class="audit-step audit-step-2" id="auditStep2Ok" hidden>
+        <h3 class="audit-modal-title"><span class="icon-party" aria-hidden="true"></span>金鹅安好</h3>
+        <p class="audit-copy audit-copy-ok">恭喜你守住了红线，金鹅安然无恙。写一条成功日记庆祝一下吧！</p>
+        <label class="audit-textarea-label"><span>成功日记</span><textarea id="auditSuccessDiary" class="audit-textarea audit-textarea-blur" rows="4" placeholder="这个月我做对了什么…"></textarea></label>
+        <div class="form-actions"><button type="button" class="btn-submit-audit" id="btnSubmitAuditOk">提交归档</button></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

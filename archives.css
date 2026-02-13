@@ -1,0 +1,252 @@
+/* 档案馆 - 莫兰迪画廊 */
+:root {
+  --morandi-gallery-bg: #E5E1DA;
+  --morandi-dust-rose: #c4a89a;
+  --morandi-sage: #9ba88d;
+  --morandi-muted-blue: #8b9aab;
+  --morandi-warm-gray: #a39e93;
+  --morandi-beige: #d4c4b0;
+  --morandi-cream: #e8e2d9;
+  --morandi-charcoal: #5c5a57;
+  --morandi-soft-brown: #7d7268;
+  --morandi-terracotta: #c49a8a;
+  --morandi-border: rgba(124, 114, 104, 0.3);
+  --morandi-shadow: rgba(92, 90, 87, 0.15);
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background: var(--morandi-gallery-bg);
+  color: var(--morandi-charcoal);
+  line-height: 1.5;
+}
+
+.archives-app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+.archives-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.archives-back {
+  display: inline-block;
+  font-size: 0.8125rem;
+  color: var(--morandi-soft-brown);
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+}
+
+.archives-back:hover {
+  color: var(--morandi-charcoal);
+}
+
+.archives-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--morandi-charcoal);
+  margin: 0 0 0.25rem 0;
+}
+
+.archives-subtitle {
+  font-size: 0.875rem;
+  color: var(--morandi-soft-brown);
+  margin: 0;
+}
+
+/* 汇总 - 衬线体 */
+.archives-summary {
+  margin-bottom: 2rem;
+}
+
+.archives-summary-line {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  color: var(--morandi-charcoal);
+  text-align: center;
+  margin: 0 0 1.25rem 0;
+  letter-spacing: 0.02em;
+}
+
+/* 环状图 */
+.archives-ring-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.archives-ring {
+  width: 140px;
+  height: 140px;
+}
+
+.ring-bg {
+  opacity: 0.6;
+}
+
+.ring-seg {
+  transition: stroke-dasharray 0.5s;
+}
+
+.archives-legend {
+  font-size: 0.75rem;
+  color: var(--morandi-soft-brown);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 0.25rem;
+  vertical-align: middle;
+}
+
+.legend-dot.worth { background: var(--morandi-sage); }
+.legend-dot.necessary { background: var(--morandi-terracotta); }
+.legend-dot.impulse { background: var(--morandi-muted-blue); }
+
+/* 瀑布流画廊 */
+.archives-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* 拍立得卡片 */
+.polaroid {
+  background: #fff;
+  padding: 0.5rem 0.5rem 1.75rem 0.5rem;
+  border-radius: 2px;
+  box-shadow: 0 4px 14px var(--morandi-shadow), 0 2px 6px rgba(0,0,0,0.06);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.2s;
+  break-inside: avoid;
+}
+
+.polaroid:hover {
+  transform: rotate(var(--tilt, 0deg)) translateY(-2px);
+  box-shadow: 0 8px 20px var(--morandi-shadow), 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.polaroid-front {
+  margin-bottom: 0.5rem;
+}
+
+.polaroid-image {
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: 1px;
+  object-fit: cover;
+  display: block;
+  background: var(--morandi-cream);
+}
+
+.polaroid-placeholder {
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: 1px;
+  display: block;
+  background: linear-gradient(135deg, rgba(196, 168, 154, 0.4) 0%, rgba(139, 154, 171, 0.3) 50%, rgba(155, 168, 141, 0.25) 100%);
+}
+
+.polaroid-amount {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--morandi-charcoal);
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.polaroid-date {
+  font-size: 0.75rem;
+  color: var(--morandi-soft-brown);
+  text-align: center;
+  margin-top: 0.2rem;
+}
+
+.polaroid-name {
+  font-size: 0.8125rem;
+  color: var(--morandi-charcoal);
+  text-align: center;
+  margin-top: 0.25rem;
+}
+
+.polaroid-back {
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--morandi-border);
+}
+
+.polaroid-defense {
+  font-size: 0.8125rem;
+  color: var(--morandi-soft-brown);
+  line-height: 1.5;
+  margin: 0 0 0.75rem 0;
+  min-height: 2.5em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.polaroid-defense:empty::before {
+  content: "暂无申辩";
+  color: var(--morandi-warm-gray);
+}
+
+/* 印章按钮 */
+.polaroid-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: center;
+}
+
+.stamp-btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.7rem;
+  font-family: inherit;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--morandi-soft-brown);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.stamp-btn:hover {
+  filter: brightness(0.95);
+}
+
+.stamp-btn.active {
+  color: #fff;
+  border-color: transparent;
+}
+
+.stamp-btn.worth { background: rgba(155, 168, 141, 0.25); border-color: var(--morandi-sage); }
+.stamp-btn.worth.active { background: var(--morandi-sage); color: #fff; }
+
+.stamp-btn.necessary { background: rgba(196, 154, 138, 0.25); border-color: var(--morandi-terracotta); }
+.stamp-btn.necessary.active { background: var(--morandi-terracotta); color: #fff; }
+
+.stamp-btn.impulse { background: rgba(139, 154, 171, 0.25); border-color: var(--morandi-muted-blue); }
+.stamp-btn.impulse.active { background: var(--morandi-muted-blue); color: #fff; }
